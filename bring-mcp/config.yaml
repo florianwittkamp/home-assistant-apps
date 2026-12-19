@@ -1,0 +1,13 @@
+name: Bring MCP
+version: "0.1.0"
+slug: bring_mcp
+description: Connect Bring! shopping lists to OpenAI through a private MCP tunnel
+arch: [aarch64, amd64]
+startup: services
+boot: manual
+options: {}
+schema:
+  bring_email: email
+  bring_password: password
+  openai_tunnel_id: str
+  openai_api_key: password
