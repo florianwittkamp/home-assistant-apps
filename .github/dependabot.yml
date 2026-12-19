@@ -8,6 +8,10 @@ updates:
     directory: /bring-mcp
     schedule:
       interval: weekly
+    # Review Node LTS migrations separately.
+    ignore:
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
