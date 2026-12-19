@@ -10,7 +10,7 @@ A collection of apps for Home Assistant OS. The first app connects a Bring! shop
 | --- | --- | --- | --- |
 | [Bring MCP](bring-mcp/README.md) | 0.1.0 | aarch64, amd64 | Prototype |
 
-Both Linux images have passed container tests on GitHub runners. Installation on Home Assistant hardware, recovery after network interruptions and a live tunnel session still need verification. No prebuilt image is published.
+Both Linux architectures pass container tests. Version 0.1.0 was installed on ARM64 Home Assistant OS and successfully read Bring! lists through a live tunnel. Network recovery still needs validation.
 
 ## Bring MCP
 
@@ -22,12 +22,12 @@ The tunnel client initiates the connection from the app. No inbound port or publ
 
 ## Install on Home Assistant OS
 
-The Supervisor must be able to clone the repository. While this GitHub repository is private, the standard link below will not work with anonymous access. Signing in to GitHub in your browser does not sign in the Supervisor. Do not put access tokens in repository URLs.
+The repository is public. Do not include credentials in its URL.
 
 [![Add this app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fflorianwittkamp%2Fhome-assistant-apps)
 
 1. Use the button above and confirm **Add**. Alternatively, open **Settings → Apps → Install app → ⋮ → Repositories** and add the repository URL below.
-2. Find **Bring MCP** under **Florian Wittkamp Home Assistant Apps** and choose **Install**. Home Assistant builds the image on your device, which requires internet access.
+2. Find **Bring MCP** under **Florian Wittkamp Home Assistant Apps** and choose **Install**. Home Assistant downloads the matching image from GHCR when the app specifies an image. Version 0.1.0 builds locally.
 3. Follow the [configuration guide](bring-mcp/DOCS.md) to connect your Bring! account and OpenAI tunnel. Startup is manual by default.
 
 ```text
@@ -46,7 +46,7 @@ Only grant access to trusted users. The tools can change real shopping lists. Tr
 | OpenAI tunnel client | [Daily check](.github/workflows/tunnel.yml) compares the pinned version and upstream checksums. For a newer release it verifies both Linux archives and opens an issue with a proposed patch. |
 | Container builds | [CI](.github/workflows/ci.yml) builds on native AMD64 and ARM64 runners for pull requests, pushes to main and manual runs. CI also checks app configuration and German and English translation coverage. Offline tests check startup, tool discovery and tunnel profile creation. |
 
-Updates require review. Workflows do not publish images, merge changes or deploy to Home Assistant. See the [development notes](bring-mcp/DOCS.md#development) for local tests and updates.
+Maintainers start [Release Bring MCP](.github/workflows/release.yml) on main with a new app version. The pipeline publishes tested images to GHCR and checks anonymous access for both architectures before updating store metadata and creating a GitHub release. Installation follows your Supervisor update settings. See the [development notes](bring-mcp/DOCS.md#development) for local tests and updates.
 
 ## License
 

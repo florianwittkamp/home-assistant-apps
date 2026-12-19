@@ -8,7 +8,7 @@ Run the [Bring MCP server](https://github.com/florianwittkamp/bring-mcp) on Home
 
 ## Before you install
 
-- Use Home Assistant OS on aarch64 or amd64 with internet access for the local image build.
+- Use Home Assistant OS on aarch64 or amd64 with internet access for image downloads.
 - Have a Bring! login and access to a workspace that supports [OpenAI Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels).
 - Limit workspace access to people you trust with your lists. Treat backups as sensitive.
 
@@ -22,6 +22,6 @@ The tunnel client starts Bring MCP over STDIO. No inbound port is required. This
 
 ## Test status
 
-CI checks configuration, both translations, container builds, offline tool discovery and tunnel profile creation. A live session and installation on Home Assistant OS still need validation. See [development notes](DOCS.md#development) for local tests.
+CI checks configuration, both translations, container builds, offline tool discovery and tunnel profile creation. Installation and read-only tunnel access were verified on ARM64 with version 0.1.0. Enable the Supervisor watchdog and automatic startup in the app settings for unattended use. See [development notes](DOCS.md#development) for local tests.
 
 [MIT license](../LICENSE) for this app. Third-party components retain their own licenses.

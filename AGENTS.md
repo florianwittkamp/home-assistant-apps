@@ -1,6 +1,6 @@
 # Home Assistant Apps contributor guide
 
-Run `git status -sb` first and preserve unrelated changes. Work in this repository only. Bring MCP is a pinned npm dependency maintained in its own project. Keep the repository private until explicitly authorized to publish.
+Run `git status -sb` first and preserve unrelated changes. Work in this repository only. Bring MCP is a pinned npm dependency maintained in its own project. This repository is public. Never commit credentials or runtime profiles.
 
 ## Layout
 
@@ -9,6 +9,10 @@ Run `git status -sb` first and preserve unrelated changes. Work in this reposito
 - Keep the root overview, app README, DOCS.md and version and architecture badges aligned with config.yaml.
 - Use Node.js 24 LTS. Review major upgrades separately. Commit package-lock.json with dependency changes.
 - Review tunnel releases with scripts/tunnel-update.sh. Verify both Linux checksums and release notes before applying updates.
+
+## Releases
+
+Dispatch Release Bring MCP from main with a higher app version. The shared checks run read-only in normal CI. Release builds push candidates to GHCR. On first publication, make the package public and rerun failed jobs if the anonymous manifest check fails. Verify the store commit, tag and GitHub release before reporting success. Never reuse an already published version.
 
 ## Checks
 

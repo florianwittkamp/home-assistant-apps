@@ -1,0 +1,69 @@
+name: App checks
+on:
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        default: ""
+
+
+concurrency:
+  group: bring-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  container:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: bring-mcp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build local image
+        run: docker build --pull --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$GITHUB_SHA" -t bring-ci .
+      - name: Check startup and discover MCP tools offline
+        run: |
+          docker run --rm --network none -v "$PWD/tests:/app/tests:ro" \
+            --entrypoint sh bring-ci -ec 'npm run build && npm run test'
+      - name: Generate a disposable tunnel profile offline
+        run: |
+          docker run --rm --network none --entrypoint tunnel-client bring-ci init \
+            --profile-dir /tmp/profiles --profile bring --sample sample_mcp_stdio_local \
+            --tunnel-id tunnel_0123456789abcdef0123456789abcdef \
+            --mcp-command "env -u CONTROL_PLANE_API_KEY bring-mcp"
+
+      - name: Push tested release candidate
+        if: inputs.version != '' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="ghcr.io/florianwittkamp/ha-bring-mcp:ci-$GITHUB_SHA-$(dpkg --print-architecture)"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag bring-ci "$tag"
+          docker push "$tag"
+
+  lint:
+    permissions:
+      contents: read
+    name: Home Assistant app and translations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: inputs.version != ''
+        env:
+          VERSION: ${{ inputs.version }}
+        run: ruby scripts/prepare-release.rb "$VERSION"
+      - run: ruby bring-mcp/tests/translations.rb
+      - uses: frenck/action-addon-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98 # v2.21.3
+        with:
+          path: ./bring-mcp
