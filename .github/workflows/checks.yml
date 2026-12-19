@@ -31,7 +31,15 @@ jobs:
       - name: Check startup and discover MCP tools offline
         run: |
           docker run --rm --network none -v "$PWD/tests:/app/tests:ro" \
-            --entrypoint sh bring-ci -ec 'npm run build && npm run test'
+            --entrypoint sh bring-ci -ec '
+              test -x /init
+              test -x node_modules/.bin/bring-mcp
+              node -e "require(\"assert\").ok(process.release.lts && process.versions.node.startsWith(\"24.\"))"
+              sh -n run.sh
+              sh tests/start.sh'
+          docker image inspect bring-ci --format 'Runtime bytes: {{.Size}}'
+      - name: Verify the S6 entrypoint and local STDIO startup
+        run: bash tests/container.sh
       - name: Generate a disposable tunnel profile offline
         run: |
           docker run --rm --network none --entrypoint tunnel-client bring-ci init \

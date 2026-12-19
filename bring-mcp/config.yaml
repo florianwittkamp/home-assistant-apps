@@ -5,6 +5,7 @@ description: Connect Bring! shopping lists to OpenAI through a private MCP tunne
 arch: [aarch64, amd64]
 startup: services
 boot: manual
+init: false
 schema:
   bring_email: email
   bring_password: password
