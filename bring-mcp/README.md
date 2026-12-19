@@ -1,7 +1,7 @@
 # Bring MCP for Home Assistant
 
 [![Bring MCP CI](https://github.com/florianwittkamp/home-assistant-apps/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/florianwittkamp/home-assistant-apps/actions/workflows/ci.yml)
-[![App version 0.1.1](https://img.shields.io/badge/Bring_MCP-0.1.1-blue)](config.yaml)
+[![App version 0.1.2](https://img.shields.io/badge/Bring_MCP-0.1.2-blue)](config.yaml)
 [![Supported architectures aarch64 and amd64](https://img.shields.io/badge/arch-aarch64%20%7C%20amd64-087e8b)](config.yaml)
 
 Run the [Bring MCP server](https://github.com/florianwittkamp/bring-mcp) on Home Assistant OS and connect it to ChatGPT or Codex through an outbound OpenAI Secure MCP Tunnel. The 19 tools can read and change Bring! shopping lists.

@@ -1,14 +1,14 @@
 # Home Assistant Apps
 
 [![Bring MCP CI](https://github.com/florianwittkamp/home-assistant-apps/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/florianwittkamp/home-assistant-apps/actions/workflows/ci.yml)
-[![App version 0.1.1](https://img.shields.io/badge/Bring_MCP-0.1.1-blue)](bring-mcp/config.yaml)
+[![App version 0.1.2](https://img.shields.io/badge/Bring_MCP-0.1.2-blue)](bring-mcp/config.yaml)
 [![Supported architectures aarch64 and amd64](https://img.shields.io/badge/arch-aarch64%20%7C%20amd64-087e8b)](bring-mcp/config.yaml)
 
 A collection of apps for Home Assistant OS. The first app connects a Bring! shopping account to MCP clients through the OpenAI Secure MCP Tunnel.
 
 | App | Version | Architectures | Status |
 | --- | --- | --- | --- |
-| [Bring MCP](bring-mcp/README.md) | 0.1.1 | aarch64, amd64 | Prototype |
+| [Bring MCP](bring-mcp/README.md) | 0.1.2 | aarch64, amd64 | Prototype |
 
 Both Linux architectures pass container tests. Version 0.1.0 was installed on ARM64 Home Assistant OS and successfully read Bring! lists through a live tunnel. Network recovery still needs validation.
 

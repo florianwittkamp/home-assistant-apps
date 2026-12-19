@@ -1,4 +1,4 @@
-# Bring MCP 0.1.1
+# Bring MCP 0.1.2
 
 ## Configuration
 
