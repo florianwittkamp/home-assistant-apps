@@ -51,3 +51,9 @@ Maintainers start [Release Bring MCP](.github/workflows/release.yml) on main wit
 ## License
 
 [MIT](LICENSE) for the code and documentation in this repository. Third-party components retain their own licenses.
+
+## Container security
+
+Trivy scans OS and application dependencies in each native build. The [daily workflow](.github/workflows/trivy.yml) also pulls the current store version directly from GHCR at 04:37 UTC. Review [code scanning alerts](https://github.com/florianwittkamp/home-assistant-apps/security/code-scanning) by channel and architecture. Fork pull requests only report locally in the workflow logs.
+
+A critical vulnerability with a known fixed version blocks release promotion and fails the daily check. Other findings remain visible for review. A failed daily scan does not change installed apps.

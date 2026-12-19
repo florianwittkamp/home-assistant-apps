@@ -1,0 +1,31 @@
+name: Trivy published images
+on:
+  schedule:
+    - cron: '37 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  scan:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Pull current Home Assistant release
+        id: app
+        run: |
+          image=$(ruby -ryaml -e 'c = YAML.load_file("bring-mcp/config.yaml"); puts c.fetch("image") + ":" + c.fetch("version")')
+          docker pull "$image"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/trivy
+        with:
+          image: ${{ steps.app.outputs.image }}
+          channel: published
+          enforce: 'true'

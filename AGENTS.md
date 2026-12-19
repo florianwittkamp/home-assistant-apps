@@ -12,7 +12,7 @@ Run `git status -sb` first and preserve unrelated changes. Work in this reposito
 
 ## Releases
 
-Before every Home Assistant update, prepend a ## X.Y.Z section with user-facing bullets and any migration steps to bring-mcp/CHANGELOG.md. Use the same notes for GitHub. Dispatch Release Bring MCP from main with a higher app version. The shared checks run read-only in normal CI. Release builds push candidates to GHCR. On first publication, make the package public and rerun failed jobs if the anonymous manifest check fails. Verify the store commit, tag and GitHub release before reporting success. Never reuse an already published version.
+Before every Home Assistant update, prepend a ## X.Y.Z section with user-facing bullets and any migration steps to bring-mcp/CHANGELOG.md. Use the same notes for GitHub. Dispatch Release Bring MCP from main with a higher app version. Normal CI has read-only repository contents access. Release builds push candidates to GHCR. On first publication, make the package public and rerun failed jobs if the anonymous manifest check fails. Verify the store commit, tag and GitHub release before reporting success. Never reuse an already published version.
 
 ## Checks
 
@@ -29,3 +29,7 @@ Review staged changes with `git diff --cached --check`. After pushing, verify th
 ## Boundaries
 
 Use synthetic credentials for tests. Keep real options, keys, profiles and list contents out of Git, logs and images. Ask before connecting a live tunnel, changing a shopping list, deploying or publishing. Keep workflow permissions minimal and pin actions by commit SHA.
+
+## Container security
+
+CI can upload security events. Only release builds may push images. Keep both Linux SHA256 hashes in .github/actions/trivy/action.yml aligned with the pinned Trivy release. Test gate.sh with fixed and unfixed critical findings before changing enforcement. Review both published image scans after a release.

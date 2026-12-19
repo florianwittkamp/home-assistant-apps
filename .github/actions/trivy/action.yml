@@ -1,0 +1,41 @@
+name: Scan local Bring MCP image
+description: Scan the native Docker image once and report findings before enforcing the release gate
+inputs:
+  image:
+    description: Locally available Docker image
+    required: true
+  channel:
+    description: build or published
+    required: true
+  enforce:
+    description: Fail for fixable critical vulnerabilities
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        IMAGE: ${{ inputs.image }}
+      run: |
+        set -euo pipefail
+        case "$(uname -m)" in
+          x86_64) arch=64bit; sha=c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6 ;;
+          aarch64) arch=ARM64; sha=fd74c0251b136a68532f1cdbe38c3a52c2da1b4f11b0b81f643babfbc36ca595 ;;
+          *) exit 1 ;;
+        esac
+        cd "$RUNNER_TEMP"
+        curl -fsSL --retry 3 "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-$arch.tar.gz" -o trivy.tar.gz
+        echo "$sha  trivy.tar.gz" | sha256sum --check
+        tar -xzf trivy.tar.gz trivy
+        ./trivy image --image-src docker --scanners vuln --no-progress --timeout 8m --format json --output scan.json "$IMAGE"
+        ./trivy convert --format sarif --output scan.sarif scan.json
+        ./trivy convert --format table --severity HIGH,CRITICAL scan.json
+        jq -r '"### Trivy findings", ([.Results[] | .Vulnerabilities[]?] | group_by(.Severity)[] | "- \(.[0].Severity): \(length)")' scan.json >> "$GITHUB_STEP_SUMMARY"
+    - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+      if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+      with:
+        sarif_file: ${{ runner.temp }}/scan.sarif
+        category: trivy-${{ inputs.channel }}-${{ runner.arch }}
+    - if: inputs.enforce == 'true'
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/gate.sh" "$RUNNER_TEMP/scan.json"
