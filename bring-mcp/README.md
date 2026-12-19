@@ -6,6 +6,8 @@
 
 Run the [Bring MCP server](https://github.com/florianwittkamp/bring-mcp) on Home Assistant OS and connect it to ChatGPT or Codex through an outbound OpenAI Secure MCP Tunnel. The 19 tools can read and change Bring! shopping lists.
 
+[Changelog](CHANGELOG.md)
+
 ## Before you install
 
 - Use Home Assistant OS on aarch64 or amd64 with internet access for image downloads.

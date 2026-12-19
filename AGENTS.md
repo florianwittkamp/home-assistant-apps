@@ -12,7 +12,7 @@ Run `git status -sb` first and preserve unrelated changes. Work in this reposito
 
 ## Releases
 
-Dispatch Release Bring MCP from main with a higher app version. The shared checks run read-only in normal CI. Release builds push candidates to GHCR. On first publication, make the package public and rerun failed jobs if the anonymous manifest check fails. Verify the store commit, tag and GitHub release before reporting success. Never reuse an already published version.
+Before every Home Assistant update, prepend a ## X.Y.Z section with user-facing bullets and any migration steps to bring-mcp/CHANGELOG.md. Use the same notes for GitHub. Dispatch Release Bring MCP from main with a higher app version. The shared checks run read-only in normal CI. Release builds push candidates to GHCR. On first publication, make the package public and rerun failed jobs if the anonymous manifest check fails. Verify the store commit, tag and GitHub release before reporting success. Never reuse an already published version.
 
 ## Checks
 

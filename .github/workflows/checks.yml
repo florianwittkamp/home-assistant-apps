@@ -64,6 +64,8 @@ jobs:
           VERSION: ${{ inputs.version }}
         run: ruby scripts/prepare-release.rb "$VERSION"
       - run: ruby bring-mcp/tests/translations.rb
+      - name: Check release notes for the store version
+        run: ruby scripts/release-notes.rb "$(ruby -ryaml -e 'puts YAML.load_file("bring-mcp/config.yaml").fetch("version")')"
       - uses: frenck/action-addon-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98 # v2.21.3
         with:
           path: ./bring-mcp
