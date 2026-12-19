@@ -1,0 +1,13 @@
+configuration:
+  bring_email:
+    name: Bring! email address
+    description: Enter the email address you use to sign in to Bring!.
+  bring_password:
+    name: Bring! password
+    description: Enter your Bring! account password. The app uses it when you first access your lists.
+  openai_tunnel_id:
+    name: OpenAI tunnel ID
+    description: Copy the ID from the tunnel settings on the OpenAI Platform. Associate the tunnel with the intended workspace.
+  openai_api_key:
+    name: OpenAI tunnel API key
+    description: Use a runtime key with permission to read and use the tunnel. An admin key is unnecessary.

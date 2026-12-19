@@ -1,0 +1,27 @@
+# Home Assistant Apps contributor guide
+
+Run `git status -sb` first and preserve unrelated changes. Work in this repository only. Bring MCP is a pinned npm dependency maintained in its own project. Keep the repository private until explicitly authorized to publish.
+
+## Layout
+
+- Keep repository metadata in repository.yaml and one directory per app.
+- Update bring-mcp/config.yaml and both translations together. Keep the slug stable across upgrades.
+- Keep the root overview, app README, DOCS.md and version and architecture badges aligned with config.yaml.
+- Use Node.js 24 LTS. Review major upgrades separately. Commit package-lock.json with dependency changes.
+- Review tunnel releases with scripts/tunnel-update.sh. Verify both Linux checksums and release notes before applying updates.
+
+## Checks
+
+From the repository root, run the following before committing. Use npm ci for a fresh checkout or lockfile change.
+
+```sh
+ruby bring-mcp/tests/translations.rb
+(cd bring-mcp && npm ci --ignore-scripts && npm run test && npm run build)
+git diff --check
+```
+
+Review staged changes with `git diff --cached --check`. After pushing, verify the Home Assistant linter and both native Linux builds in GitHub Actions. The npm build only checks the entrypoint and binary.
+
+## Boundaries
+
+Use synthetic credentials for tests. Keep real options, keys, profiles and list contents out of Git, logs and images. Ask before connecting a live tunnel, changing a shopping list, deploying or publishing. Keep workflow permissions minimal and pin actions by commit SHA.

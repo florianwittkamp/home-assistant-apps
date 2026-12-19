@@ -1,10 +1,14 @@
 # Home Assistant Apps
 
+[![Bring MCP CI](https://github.com/florianwittkamp/home-assistant-apps/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/florianwittkamp/home-assistant-apps/actions/workflows/ci.yml)
+[![App version 0.1.0](https://img.shields.io/badge/Bring_MCP-0.1.0-blue)](bring-mcp/config.yaml)
+[![Supported architectures aarch64 and amd64](https://img.shields.io/badge/arch-aarch64%20%7C%20amd64-087e8b)](bring-mcp/config.yaml)
+
 A collection of apps for Home Assistant OS. The first app connects a Bring! shopping account to MCP clients through the OpenAI Secure MCP Tunnel.
 
 | App | Version | Architectures | Status |
 | --- | --- | --- | --- |
-| [Bring MCP](bring-mcp/DOCS.md) | 0.1.0 | aarch64, amd64 | Prototype |
+| [Bring MCP](bring-mcp/README.md) | 0.1.0 | aarch64, amd64 | Prototype |
 
 Both Linux images have passed container tests on GitHub runners. Installation on Home Assistant hardware, recovery after network interruptions and a live tunnel session still need verification. No prebuilt image is published.
 
@@ -40,6 +44,10 @@ Only grant access to trusted users. The tools can change real shopping lists. Tr
 | --- | --- |
 | npm dependencies, Docker base image, GitHub Actions | Dependabot checks weekly. Review Node major upgrades separately against the LTS schedule. |
 | OpenAI tunnel client | [Daily check](.github/workflows/tunnel.yml) compares the pinned version and upstream checksums. For a newer release it verifies both Linux archives and opens an issue with a proposed patch. |
-| Container builds | [CI](.github/workflows/ci.yml) builds on native AMD64 and ARM64 runners for pull requests, pushes to main and manual runs. Offline tests check startup, tool discovery and tunnel profile creation. |
+| Container builds | [CI](.github/workflows/ci.yml) builds on native AMD64 and ARM64 runners for pull requests, pushes to main and manual runs. CI also checks app configuration and German and English translation coverage. Offline tests check startup, tool discovery and tunnel profile creation. |
 
 Updates require review. Workflows do not publish images, merge changes or deploy to Home Assistant. See the [development notes](bring-mcp/DOCS.md#development) for local tests and updates.
+
+## License
+
+[MIT](LICENSE) for the code and documentation in this repository. Third-party components retain their own licenses.

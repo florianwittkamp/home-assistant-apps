@@ -39,3 +39,16 @@ jobs:
             --profile-dir /tmp/profiles --profile bring --sample sample_mcp_stdio_local \
             --tunnel-id tunnel_0123456789abcdef0123456789abcdef \
             --mcp-command "env -u CONTROL_PLANE_API_KEY bring-mcp"
+
+  lint:
+    name: Home Assistant app and translations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: ruby bring-mcp/tests/translations.rb
+      - uses: frenck/action-addon-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98 # v2.21.3
+        with:
+          path: ./bring-mcp
