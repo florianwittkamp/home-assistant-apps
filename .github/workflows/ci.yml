@@ -1,0 +1,41 @@
+name: Bring MCP CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bring-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  container:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: bring-mcp
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build local image
+        run: docker build --pull -t bring-ci .
+      - name: Check startup and discover MCP tools offline
+        run: |
+          docker run --rm --network none -v "$PWD/tests:/app/tests:ro" \
+            --entrypoint sh bring-ci -ec 'npm run build && npm run test'
+      - name: Generate a disposable tunnel profile offline
+        run: |
+          docker run --rm --network none --entrypoint tunnel-client bring-ci init \
+            --profile-dir /tmp/profiles --profile bring --sample sample_mcp_stdio_local \
+            --tunnel-id tunnel_0123456789abcdef0123456789abcdef \
+            --mcp-command "env -u CONTROL_PLANE_API_KEY bring-mcp"
