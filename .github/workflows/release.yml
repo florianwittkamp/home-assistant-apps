@@ -79,7 +79,7 @@ jobs:
           ruby scripts/release-notes.rb "$VERSION" > "$RUNNER_TEMP/notes.md"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md bring-mcp/{config.yaml,README.md,DOCS.md}
+          git add bring-mcp/config.yaml
           git diff --cached --check
           git commit -m "Release Bring MCP $VERSION"
           git tag "bring-mcp-v$VERSION"

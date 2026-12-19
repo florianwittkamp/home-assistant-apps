@@ -1,10 +1,9 @@
 # Bring MCP for Home Assistant
 
 [![Bring MCP CI](https://github.com/florianwittkamp/home-assistant-apps/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/florianwittkamp/home-assistant-apps/actions/workflows/ci.yml)
-[![App version 0.1.2](https://img.shields.io/badge/Bring_MCP-0.1.2-blue)](config.yaml)
 [![Supported architectures aarch64 and amd64](https://img.shields.io/badge/arch-aarch64%20%7C%20amd64-087e8b)](config.yaml)
 
-Run the [Bring MCP server](https://github.com/florianwittkamp/bring-mcp) on Home Assistant OS and connect it to ChatGPT or Codex through an outbound OpenAI Secure MCP Tunnel. The 19 tools can read and change Bring! shopping lists.
+Run the [Bring MCP server](https://github.com/florianwittkamp/bring-mcp) on Home Assistant OS and connect it to ChatGPT or Codex through an outbound OpenAI Secure MCP Tunnel. You can ask your assistant to show your lists, add groceries or check off purchased items.
 
 [Changelog](CHANGELOG.md)
 
@@ -22,8 +21,10 @@ Run the [Bring MCP server](https://github.com/florianwittkamp/bring-mcp) on Home
 
 The tunnel client starts Bring MCP over STDIO. No inbound port is required. This app does not add shopping list entities to Home Assistant.
 
-## Test status
+## Running the app
 
-CI checks configuration, both translations, container builds, offline tool discovery and tunnel profile creation. Installation and read-only tunnel access were verified on ARM64 with version 0.1.0. Enable the Supervisor watchdog and automatic startup in the app settings for unattended use. See [development notes](DOCS.md#development) for local tests.
+Enable **Start on boot** and **Watchdog** for unattended use. Install updates from the Home Assistant app store and review the [changelog](CHANGELOG.md) for any setup changes.
+
+If your lists are unavailable, check that the app is running and that the tunnel is associated with your workspace. Only one client should use the same tunnel ID during migration. See the [configuration guide](DOCS.md#configuration) for details.
 
 [MIT license](../LICENSE) for this app. Third-party components retain their own licenses.
