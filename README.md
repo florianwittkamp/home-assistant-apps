@@ -10,7 +10,7 @@ A collection of apps for Home Assistant OS. The first app connects a Bring! shop
 | --- | --- | --- | --- |
 | [Bring MCP](bring-mcp/README.md) | 0.1.1 | aarch64, amd64 | Prototype |
 
-Both Linux architectures pass container tests. Version 0.1.1 was installed on ARM64 Home Assistant OS and successfully read Bring! lists through a live tunnel. Network recovery still needs validation.
+Both Linux architectures pass container tests. Version 0.1.0 was installed on ARM64 Home Assistant OS and successfully read Bring! lists through a live tunnel. Network recovery still needs validation.
 
 ## Bring MCP
 
@@ -27,7 +27,7 @@ The repository is public. Do not include credentials in its URL.
 [![Add this app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fflorianwittkamp%2Fhome-assistant-apps)
 
 1. Use the button above and confirm **Add**. Alternatively, open **Settings → Apps → Install app → ⋮ → Repositories** and add the repository URL below.
-2. Find **Bring MCP** under **Florian Wittkamp Home Assistant Apps** and choose **Install**. Home Assistant downloads the matching image from GHCR when the app specifies an image. Version 0.1.1 builds locally.
+2. Find **Bring MCP** under **Florian Wittkamp Home Assistant Apps** and choose **Install**. Home Assistant downloads the matching image from GHCR for your architecture.
 3. Follow the [configuration guide](bring-mcp/DOCS.md) to connect your Bring! account and OpenAI tunnel. Startup is manual by default.
 
 ```text

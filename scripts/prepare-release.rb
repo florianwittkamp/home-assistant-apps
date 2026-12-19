@@ -12,5 +12,12 @@ source << "image: #{image}\n" unless source.match?(/^image:/)
 abort 'Unexpected registry' unless source.lines.include?("image: #{image}\n")
 File.write(config, source)
 %w[README.md bring-mcp/README.md bring-mcp/DOCS.md].each do |path|
-  File.write(path, File.read(path).gsub(current, version))
+  lines = File.readlines(path).map do |line|
+    if line.start_with?('[![App version ', '| [Bring MCP](bring-mcp/README.md)', '# Bring MCP ')
+      line.gsub(current, version)
+    else
+      line
+    end
+  end
+  File.write(path, lines.join)
 end

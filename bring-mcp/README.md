@@ -22,6 +22,6 @@ The tunnel client starts Bring MCP over STDIO. No inbound port is required. This
 
 ## Test status
 
-CI checks configuration, both translations, container builds, offline tool discovery and tunnel profile creation. Installation and read-only tunnel access were verified on ARM64 with version 0.1.1. Enable the Supervisor watchdog and automatic startup in the app settings for unattended use. See [development notes](DOCS.md#development) for local tests.
+CI checks configuration, both translations, container builds, offline tool discovery and tunnel profile creation. Installation and read-only tunnel access were verified on ARM64 with version 0.1.0. Enable the Supervisor watchdog and automatic startup in the app settings for unattended use. See [development notes](DOCS.md#development) for local tests.
 
 [MIT license](../LICENSE) for this app. Third-party components retain their own licenses.
