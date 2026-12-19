@@ -7,7 +7,7 @@ Run `git status -sb` first and preserve unrelated changes. Work in this reposito
 - Keep repository metadata in repository.yaml and one directory per app.
 - Update bring-mcp/config.yaml and both translations together. Keep the slug stable across upgrades.
 - Keep the root overview, app README, DOCS.md and version and architecture badges aligned with config.yaml.
-- Use Node.js 24 LTS. Review major upgrades separately. Commit package-lock.json with dependency changes.
+- Keep the official Home Assistant Alpine base, its /init entrypoint and init: false together. Use Node.js 24 LTS. Review major upgrades separately. Commit package-lock.json with dependency changes.
 - Review tunnel releases with scripts/tunnel-update.sh. Verify both Linux checksums and release notes before applying updates.
 
 ## Releases

@@ -1,3 +1,9 @@
+## 0.1.2
+
+- Switched to the official Home Assistant Alpine 3.24 base with its built-in S6 startup and shutdown handling.
+- Kept Node.js 24 LTS and removed npm and the build-time unzip package from the runtime.
+- Your Bring! login, tunnel ID and API key stay unchanged. No setup steps are required after the update.
+
 ## 0.1.1
 
 - Home Assistant now downloads a prebuilt image for ARM64 or AMD64 from GitHub Container Registry. Installation no longer requires a local Docker build.

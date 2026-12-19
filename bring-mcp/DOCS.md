@@ -23,9 +23,12 @@ From this directory with Node 24, npm, jq and a POSIX shell, run:
 npm ci --ignore-scripts
 npm test
 npm run build
-docker build -t bring-mcp-test .
+docker build -t bring-ci .
+bash tests/container.sh
 ```
 
 The npm build checks the shell entrypoint and installed binary. Docker builds the actual image. Tests use synthetic credentials.
 
 For tunnel updates, run `bash scripts/tunnel-update.sh` from the repository root with GitHub CLI authenticated. Review the release notes and proposed diff. On a clean branch, add `--apply` to update the Dockerfile and checksum file. Inspect the changes before committing. Verify both CI builds, startup, reconnection and read-only discovery before bumping config.yaml.
+
+The app uses the [official Home Assistant Alpine base](https://contributors.home-assistant.io/apps/guides/dockerfile/) and its S6 entrypoint. Leave Docker init disabled in config.yaml so that /init runs as PID 1. S6 runs the single foreground tunnel command. The Supervisor watchdog can restart the container if the command exits. The offline startup test uses a mock options file and stops the container after the MCP server starts.

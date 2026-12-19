@@ -10,7 +10,7 @@ RUN apk add --no-cache 'nodejs~24' \
     && case "$apk_arch" in x86_64) arch=amd64 ;; aarch64) arch=arm64 ;; *) exit 1 ;; esac \
     && archive="tunnel-client-v0.0.23-linux-$arch.zip" \
     && curl -fsSLO "https://github.com/openai/tunnel-client/releases/download/v0.0.23/$archive" \
-    && awk -v file="$archive" '$2 == file' tunnel.sha256 | sha256sum -c - \
+    && test "$(sha256sum "$archive")" = "$(awk -v file="$archive" '$2 == file' tunnel.sha256)" \
     && unzip -q "$archive" -d /opt/tunnel \
     && chmod +x /opt/tunnel/tunnel-client \
     && rm "$archive" \
