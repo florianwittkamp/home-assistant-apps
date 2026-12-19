@@ -4,7 +4,7 @@ A collection of apps for Home Assistant OS. The first app connects a Bring! shop
 
 | App | Version | Architectures | Status |
 | --- | --- | --- | --- |
-| [Bring MCP](bring-mcp/DOCS.md) | 0.1.0 | aarch64, amd64 | Prototype, local installation |
+| [Bring MCP](bring-mcp/DOCS.md) | 0.1.0 | aarch64, amd64 | Prototype |
 
 Both Linux images have passed container tests on GitHub runners. Installation on Home Assistant hardware, recovery after network interruptions and a live tunnel session still need verification. No prebuilt image is published.
 
@@ -16,13 +16,21 @@ The app runs the [Bring MCP npm package](https://www.npmjs.com/package/bring-mcp
 
 The tunnel client initiates the connection from the app. No inbound port or public hostname is required. The app does not expose a local HTTP endpoint for Home Assistant Assist.
 
-## Try it on Home Assistant OS
+## Install on Home Assistant OS
 
-You need a Bring! account, a workspace with access to [OpenAI Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels), and permission to install local apps.
+The Supervisor must be able to clone the repository. While this GitHub repository is private, the standard link below will not work with anonymous access. Signing in to GitHub in your browser does not sign in the Supervisor. Do not put access tokens in repository URLs.
 
-1. Download this repository. Copy the contents of [bring-mcp/](bring-mcp/) into the Home Assistant **addons** share under `/addons/bring-mcp/`. Keep the Dockerfile and config.yaml directly in that directory.
-2. Open **Settings → Apps → App store**, refresh the store and install **Bring MCP** under local apps. The first build requires internet access.
-3. Follow the [configuration guide](bring-mcp/DOCS.md) to set the four options and test the connection. Startup is manual by default.
+[![Add this app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fflorianwittkamp%2Fhome-assistant-apps)
+
+1. Use the button above and confirm **Add**. Alternatively, open **Settings → Apps → Install app → ⋮ → Repositories** and add the repository URL below.
+2. Find **Bring MCP** under **Florian Wittkamp Home Assistant Apps** and choose **Install**. Home Assistant builds the image on your device, which requires internet access.
+3. Follow the [configuration guide](bring-mcp/DOCS.md) to connect your Bring! account and OpenAI tunnel. Startup is manual by default.
+
+```text
+https://github.com/florianwittkamp/home-assistant-apps
+```
+
+Adding the repository makes its apps discoverable. Future app releases appear as updates when the app version in config.yaml changes.
 
 Only grant access to trusted users. The tools can change real shopping lists. Treat app options and backups as sensitive. Never include credentials, shopping data or raw logs in issues.
 
