@@ -16,7 +16,9 @@ The app runs the [Bring MCP npm package](https://www.npmjs.com/package/bring-mcp
     Assist → Home Assistant MCP Client → internal HTTP → Bring MCP → Bring! API
     ChatGPT or Codex → OpenAI Secure MCP Tunnel → STDIO → Bring MCP → Bring! API
 
-Enable either connection or both. Neither requires publishing a port to the LAN.
+Enable either connection or both. Both use the same Bring! login and share a queue for changes to each list. Assist alone needs no tunnel credentials. Neither connection requires publishing a port to the LAN.
+
+Moving from the beta? [Switch the MCP Client to the stable app](bring-mcp/DOCS.md#moving-from-the-beta).
 
 ## Install on Home Assistant OS
 

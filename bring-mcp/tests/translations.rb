@@ -12,3 +12,10 @@ fields = YAML.safe_load(File.read("#{app}/config.yaml")).fetch('schema').keys.so
     end
   end
 end
+
+# Home Assistant hides optional keys that are absent from options.
+config = YAML.safe_load(File.read("#{app}/config.yaml"))
+{'openai_tunnel_id' => 'str?', 'openai_api_key' => 'password?'}.each do |key, type|
+  abort "Expected blank default for #{key}" unless config.fetch('options').fetch(key) == ''
+  abort "Invalid optional field #{key}" unless config.fetch('schema').fetch(key) == type
+end

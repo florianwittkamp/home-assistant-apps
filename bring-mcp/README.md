@@ -5,17 +5,17 @@
 
 Run the [Bring MCP server](https://github.com/florianwittkamp/bring-mcp) on Home Assistant OS and connect it to Assist, the OpenAI Secure MCP Tunnel, or both. You can ask your assistant to show your lists, add groceries or check off purchased items.
 
-[Changelog](CHANGELOG.md)
+[Configuration](DOCS.md#configuration) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/florianwittkamp/home-assistant-apps/releases)
 
 ## Before you install
 
 - Use Home Assistant OS on aarch64 or amd64 with internet access for image downloads.
 - Have a Bring! login. Only tunnel users need a workspace that supports [OpenAI Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels).
-- Limit workspace access to people you trust with your lists. Treat backups as sensitive.
+- Limit assistant and workspace access to people you trust with your lists. Treat backups as sensitive.
 
 ## First connection
 
-1. [Add the app repository](../README.md#install-on-home-assistant-os) and install **Bring MCP**. The Supervisor needs read access to the repository.
+1. [Add the app repository](../README.md#install-on-home-assistant-os) and install **Bring MCP**. For Assist only, turn on Assist and turn off the tunnel.
 2. [Choose your connections](DOCS.md#configuration) in English or German and start the app manually.
 3. After connecting your assistant, ask “What are my shopping lists called?” This checks authentication without changing any items.
 

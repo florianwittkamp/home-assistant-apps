@@ -44,3 +44,12 @@ for flags in '{"assist_enabled":false,"tunnel_enabled":false}' '{"assist_enabled
     echo "$options" | jq --argjson flags "$flags" 'del(.openai_api_key) + $flags' > "$OPTIONS_FILE"
     if sh run.sh 2>"$d/error"; then exit 1; fi
 done
+
+# Home Assistant sends empty strings for the visible, unused tunnel options.
+echo "$options" | jq '.assist_enabled=true | .tunnel_enabled=false | .openai_api_key="" | .openai_tunnel_id=""' > "$OPTIONS_FILE"
+EXPECT=assist sh run.sh
+for field in openai_api_key openai_tunnel_id; do
+    echo "$options" | jq --arg key "$field" '.tunnel_enabled=true | .[$key]=""' > "$OPTIONS_FILE"
+    if sh run.sh 2>"$d/error"; then exit 1; fi
+    grep -q "$field" "$d/error"
+done

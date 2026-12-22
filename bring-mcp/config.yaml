@@ -1,7 +1,7 @@
 name: Bring MCP
 version: "0.1.2"
 slug: bring_mcp
-description: Connect Bring! shopping lists to Assist, OpenAI Secure Tunnel or both
+description: Connect Bring! shopping lists to Assist, the OpenAI Secure MCP Tunnel or both
 arch: [aarch64, amd64]
 startup: services
 boot: manual
@@ -9,6 +9,8 @@ init: false
 options:
   assist_enabled: false
   tunnel_enabled: true
+  openai_tunnel_id: ""
+  openai_api_key: ""
 schema:
   assist_enabled: bool
   tunnel_enabled: bool

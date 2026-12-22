@@ -1,7 +1,9 @@
 ## 0.2.0
 
 - Connect Bring to Home Assistant Assist through the MCP Client integration, with or without the OpenAI Secure Tunnel.
-- Existing installations keep their tunnel settings. To use Assist alone, enable Assist and disable the tunnel. No OpenAI tunnel credentials are needed in this mode.
+- Both connections share the same Bring! login and queue updates to each list.
+- Existing installations keep their tunnel settings. To use Assist alone, enable Assist and disable the tunnel. The tunnel ID and API key are optional in this mode.
+- If you tested Assist in Beta, point the MCP Client at the stable app’s hostname and select Bring! Shopping Lists in your conversation agent.
 
 ## 0.1.2
 

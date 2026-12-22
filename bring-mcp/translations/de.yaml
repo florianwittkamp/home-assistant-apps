@@ -12,8 +12,8 @@ configuration:
     name: Bring! Passwort
     description: Gib das Passwort für dein Bring!-Konto ein. Die App verwendet es beim ersten Zugriff auf deine Listen.
   openai_tunnel_id:
-    name: OpenAI-Tunnel-ID
-    description: Kopiere die ID aus den Tunnel-Einstellungen der OpenAI Platform. Ordne den Tunnel dem gewünschten Workspace zu.
+    name: OpenAI-Tunnel-ID (optional)
+    description: Nur bei aktiviertem OpenAI Secure Tunnel erforderlich. Kopiere die ID aus den Tunnel-Einstellungen der OpenAI Platform. Ordne den Tunnel dem gewünschten Workspace zu.
   openai_api_key:
-    name: OpenAI-API-Schlüssel für den Tunnel
-    description: Verwende einen Laufzeitschlüssel mit Leserechten und Nutzungsrechten für den Tunnel. Ein Administratorschlüssel ist nicht erforderlich.
+    name: OpenAI-API-Schlüssel für den Tunnel (optional)
+    description: Nur bei aktiviertem OpenAI Secure Tunnel erforderlich. Verwende einen Laufzeitschlüssel mit Leserechten und Nutzungsrechten für den Tunnel. Ein Administratorschlüssel ist nicht erforderlich.
