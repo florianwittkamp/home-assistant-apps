@@ -1,5 +1,5 @@
 name: Bring MCP
-version: "0.2.2"
+version: "0.2.3"
 slug: bring_mcp
 description: Connect Bring! shopping lists to Assist, the OpenAI Secure MCP Tunnel or both
 arch: [aarch64, amd64]
