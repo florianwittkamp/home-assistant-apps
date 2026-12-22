@@ -14,11 +14,13 @@ Enter your Bring! account email (`bring_email`) and password (`bring_password`).
 
 1. Enable Assist and start the app. Copy its internal hostname from the app information page.
 2. In **Settings → Devices & services → Add integration**, select [Model Context Protocol Client](https://www.home-assistant.io/integrations/mcp/). Enter `http://<app-hostname>:8080/mcp` with that hostname.
-3. In the settings of your AI conversation agent, select Bring MCP under **AI tools** and save. Use that agent for Assist. Ask it to list your shopping lists.
+3. In the settings of your AI conversation agent, select **Bring! Shopping Lists** under **AI tools** and save. Use that agent for Assist. Ask it to list your shopping lists.
 
 The endpoint has no separate login. It accepts requests from the container’s IPv4 default gateway (the host on Home Assistant OS). Other host-network processes can also access it. Only enable it on a trusted host. Do not publish or proxy this port. Tools can modify shared lists.
 
 ### OpenAI Secure Tunnel
+
+Leave the optional tunnel ID and API key blank for Assist only. To use the tunnel, fill in both fields before restarting.
 
 Create a tunnel in the [OpenAI Platform](https://platform.openai.com/settings/organization/tunnels) and associate the intended workspace. Enter its ID (`openai_tunnel_id`) and runtime key (`openai_api_key`) with permission to read and use that tunnel. Stop any previous client using this ID before starting the app. Select the tunnel in your MCP client and ask for the names of your lists.
 

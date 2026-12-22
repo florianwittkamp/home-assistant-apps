@@ -1,3 +1,7 @@
+## 0.2.0-beta.2
+
+- Show the optional tunnel ID and API key in the app configuration by default. Both are required only when the OpenAI Secure Tunnel is enabled.
+
 ## 0.2.0-beta.1
 
 - Connect Bring to Home Assistant Assist through the MCP Client integration, with or without the OpenAI Secure Tunnel.
