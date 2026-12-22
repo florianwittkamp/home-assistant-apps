@@ -65,3 +65,34 @@ test('Assist and tunnel discover the same tools', { timeout: 10000 }, async t =>
   assert.deepEqual(JSON.parse((await lines.next()).value).result.structuredContent, { lists: [] });
   assert.equal(calls, 2);
 });
+
+test('disconnecting Assist cancels an active tool call', { timeout: 5000 }, async t => {
+  const { requestSignal } = await import('bring-mcp/build/src/cancellation.js');
+  const started = Promise.withResolvers();
+  const finish = Promise.withResolvers();
+  const http = endpoint({
+    async loadLists() {
+      started.resolve(requestSignal.getStore());
+      await finish.promise;
+      return { lists: [] };
+    },
+  }, '127.0.0.1');
+  http.listen(0, '127.0.0.1');
+  await once(http, 'listening');
+  t.after(() => {
+    finish.resolve();
+    http.close();
+  });
+  const controller = new AbortController();
+  const response = fetch('http://127.0.0.1:' + http.address().port + '/mcp', {
+    signal: controller.signal, method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call',
+      params: { name: 'loadLists', arguments: {} } }),
+  });
+  const signal = await started.promise;
+  const cancelled = once(signal, 'abort', { signal: AbortSignal.timeout(1000) });
+  controller.abort();
+  await assert.rejects(response, { name: 'AbortError' });
+  await cancelled;
+});

@@ -30,12 +30,20 @@ export function endpoint(client, host) {
     // and per-list write queue on the shared client across both transports.
     const server = createBringServer(client);
     const abort = new AbortController();
-    res.on('close', () => abort.abort());
+    // The SDK's JSON transport does not propagate Request.signal to tools.
+    // Close only this request's MCP server to cancel queued and batch work.
+    res.once('close', () => {
+      if (!res.writableFinished) {
+        abort.abort();
+        void server.close();
+      }
+    });
     try {
       const transport = new WebStandardStreamableHTTPServerTransport({
         sessionIdGenerator: undefined, enableJsonResponse: true,
       });
       await server.connect(transport);
+      if (res.destroyed) return;
       const request = new Request('http://localhost/mcp', {
         method: 'POST', headers: req.headers, body: req, duplex: 'half', signal: abort.signal,
       });
@@ -43,7 +51,7 @@ export function endpoint(client, host) {
       const body = await response.text();
       res.writeHead(response.status, Object.fromEntries(response.headers)).end(body);
     } catch {
-      res.writeHead(500).end();
+      if (!res.destroyed) res.writeHead(500).end();
     } finally {
       await server.close();
     }

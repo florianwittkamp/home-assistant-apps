@@ -41,6 +41,8 @@ jobs:
           docker image inspect bring-ci --format 'Runtime bytes: {{.Size}}'
       - name: Verify the S6 entrypoint and local STDIO startup
         run: bash tests/container.sh
+      - name: Discover Assist tools from the Linux bridge host without OpenAI credentials
+        run: bash tests/assist-container.sh
       - name: Generate a disposable tunnel profile offline
         run: |
           docker run --rm --network none --entrypoint tunnel-client bring-ci init \
