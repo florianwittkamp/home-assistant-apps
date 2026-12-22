@@ -1,4 +1,6 @@
-# Home Assistant Apps
+# Home Assistant Apps (Beta)
+
+Add the repository URL including the `#beta` suffix. Install **Bring MCP Beta** alongside Stable. The beta has its own settings. Keep its tunnel disabled while Stable uses the same tunnel ID.
 
 [![Bring MCP CI](https://github.com/florianwittkamp/home-assistant-apps/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/florianwittkamp/home-assistant-apps/actions/workflows/ci.yml)
 [![Supported architectures aarch64 and amd64](https://img.shields.io/badge/arch-aarch64%20%7C%20amd64-087e8b)](bring-mcp/config.yaml)
@@ -22,14 +24,14 @@ Enable either connection or both. Neither requires publishing a port to the LAN.
 
 Use the button below to open Home Assistant with the repository URL filled in.
 
-[![Add this app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fflorianwittkamp%2Fhome-assistant-apps)
+[![Add this app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fflorianwittkamp%2Fhome-assistant-apps%23beta)
 
 1. Use the button above and confirm **Add**. Alternatively, open **Settings → Apps → Install app → ⋮ → Repositories** and add the repository URL below.
-2. Find **Bring MCP** under **Florian Wittkamp Home Assistant Apps** and choose **Install**. Home Assistant downloads the matching image from GHCR for your architecture.
+2. Find **Bring MCP Beta** under **Florian Wittkamp Home Assistant Apps (Beta)** and choose **Install**. Home Assistant downloads the matching image from GHCR for your architecture.
 3. Follow the [configuration guide](bring-mcp/DOCS.md) to connect your Bring! account and choose your connections. Startup is manual by default.
 
 ```text
-https://github.com/florianwittkamp/home-assistant-apps
+https://github.com/florianwittkamp/home-assistant-apps#beta
 ```
 
 For unattended use, enable **Start on boot** and **Watchdog** in the app settings. Review the changelog in Home Assistant before updating.

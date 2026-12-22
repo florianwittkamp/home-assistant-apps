@@ -1,0 +1,65 @@
+name: Release Bring MCP Beta
+on:
+  push:
+    branches: [beta]
+    paths: [bring-mcp/config.yaml]
+concurrency: release-bring-mcp-beta
+permissions:
+  contents: read
+
+jobs:
+  metadata:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: version
+        run: |
+          version=$(ruby -ryaml -e 'puts YAML.load_file("bring-mcp/config.yaml").fetch("version")')
+          [[ "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+-beta[.][1-9][0-9]*$ ]]
+          ruby scripts/release-notes.rb "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  images:
+    needs: metadata
+    uses: ./.github/workflows/checks.yml
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
+    with:
+      version: ${{ needs.metadata.outputs.version }}
+
+  manifest:
+    needs: [metadata, images]
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write
+    env:
+      IMAGE: ghcr.io/florianwittkamp/ha-bring-mcp
+      VERSION: ${{ needs.metadata.outputs.version }}
+    steps:
+      - name: Assemble tested images and verify public access
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          if docker buildx imagetools inspect "$IMAGE:$VERSION" >/dev/null 2>&1; then
+            echo "::error::Choose a new beta version"
+            exit 1
+          fi
+          docker buildx imagetools create -t "$IMAGE:$VERSION" \
+            "$IMAGE:ci-$GITHUB_SHA-amd64" "$IMAGE:ci-$GITHUB_SHA-arm64"
+          docker logout ghcr.io
+          for attempt in {1..6}; do
+            if docker buildx imagetools inspect --raw "$IMAGE:$VERSION" | jq -e \
+              '[.manifests[].platform | select(.os=="linux") | .architecture] | sort == ["amd64","arm64"]'; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Check GHCR package visibility before retrying"
+          exit 1

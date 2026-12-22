@@ -2,12 +2,12 @@
 
 ## Configuration
 
-Enter your Bring! account email (`bring_email`) and password (`bring_password`). Choose at least one connection, save and restart. Existing installations keep tunnel-only mode.
+Enter your Bring! account email (`bring_email`) and password (`bring_password`). Choose at least one connection, save and restart. Beta installations default to Assist only. Leave the tunnel disabled if Stable already runs it.
 
 | Mode | `assist_enabled` | `tunnel_enabled` | OpenAI tunnel credentials |
 | --- | --- | --- | --- |
-| Assist only | true | false | Optional, can be removed |
-| Tunnel only (default) | false | true | Required |
+| Assist only (default) | true | false | Optional, can be removed |
+| Tunnel only | false | true | Required |
 | Both | true | true | Required |
 
 ### Assist

@@ -10,6 +10,10 @@ Run `git status -sb` first and preserve unrelated changes. Work in this reposito
 - Keep the official Home Assistant Alpine base, its /init entrypoint and init: false together. Use Node.js 24 LTS. Review major upgrades separately. Commit package-lock.json with dependency changes.
 - Review tunnel releases with scripts/tunnel-update.sh. Verify both Linux checksums and release notes before applying updates.
 
+## Beta channel
+
+On beta, use a fresh X.Y.Z-beta.N version and matching changelog entry. A push changing bring-mcp/config.yaml triggers beta.yml. Verify both native builds and anonymous manifest access before announcing the beta. Keep the beta app name, defaults and publishing workflow off main.
+
 ## Releases
 
 Before every Home Assistant update, prepend a ## X.Y.Z section with user-facing bullets and any migration steps to bring-mcp/CHANGELOG.md. Use the same notes for GitHub. Dispatch Release Bring MCP from main with a higher app version. Normal CI has read-only repository contents access. Release builds push candidates to GHCR. On first publication, make the package public and rerun failed jobs if the anonymous manifest check fails. Verify the store commit, tag and GitHub release before reporting success. Never reuse an already published version.

@@ -1,7 +1,7 @@
-## 0.2.0
+## 0.2.0-beta.1
 
 - Connect Bring to Home Assistant Assist through the MCP Client integration, with or without the OpenAI Secure Tunnel.
-- Existing installations keep their tunnel settings. To use Assist alone, enable Assist and disable the tunnel. No OpenAI tunnel credentials are needed in this mode.
+- The separate beta installation starts in Assist-only mode. To use Assist alone, enable Assist and disable the tunnel. No OpenAI tunnel credentials are needed in this mode.
 
 ## 0.1.2
 

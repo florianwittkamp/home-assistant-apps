@@ -1,4 +1,4 @@
-# Bring MCP for Home Assistant
+# Bring MCP Beta for Home Assistant
 
 [![Bring MCP CI](https://github.com/florianwittkamp/home-assistant-apps/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/florianwittkamp/home-assistant-apps/actions/workflows/ci.yml)
 [![Supported architectures aarch64 and amd64](https://img.shields.io/badge/arch-aarch64%20%7C%20amd64-087e8b)](config.yaml)
@@ -15,7 +15,7 @@ Run the [Bring MCP server](https://github.com/florianwittkamp/bring-mcp) on Home
 
 ## First connection
 
-1. [Add the app repository](../README.md#install-on-home-assistant-os) and install **Bring MCP**. The Supervisor needs read access to the repository.
+1. [Add the app repository](../README.md#install-on-home-assistant-os) and install **Bring MCP Beta**. The Supervisor needs read access to the repository.
 2. [Choose your connections](DOCS.md#configuration) in English or German and start the app manually.
 3. After connecting your assistant, ask “What are my shopping lists called?” This checks authentication without changing any items.
 

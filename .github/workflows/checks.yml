@@ -56,7 +56,10 @@ jobs:
           channel: build
           enforce: ${{ inputs.version != '' }}
       - name: Push tested release candidate
-        if: inputs.version != '' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        if: >-
+          inputs.version != '' &&
+          ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+           (github.event_name == 'push' && github.ref == 'refs/heads/beta' && contains(inputs.version, '-beta.')))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -75,7 +78,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - if: inputs.version != ''
+      - if: inputs.version != '' && github.ref != 'refs/heads/beta'
         env:
           VERSION: ${{ inputs.version }}
         run: ruby scripts/prepare-release.rb "$VERSION"
