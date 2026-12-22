@@ -1,4 +1,10 @@
 configuration:
+  assist_enabled:
+    name: Enable Home Assistant Assist
+    description: Serve MCP internally to Home Assistant. Tools can modify lists.
+  tunnel_enabled:
+    name: Enable OpenAI Secure Tunnel
+    description: Enable for ChatGPT or Codex. Requires a tunnel ID and API key.
   bring_email:
     name: Bring! email address
     description: Enter the email address you use to sign in to Bring!.

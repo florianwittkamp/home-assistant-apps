@@ -1,3 +1,8 @@
+## 0.2.0
+
+- Connect Bring to Home Assistant Assist through the MCP Client integration, with or without the OpenAI Secure Tunnel.
+- Existing installations keep their tunnel settings. To use Assist alone, enable Assist and disable the tunnel. No OpenAI tunnel credentials are needed in this mode.
+
 ## 0.1.2
 
 - Switched to the official Home Assistant Alpine 3.24 base with its built-in S6 startup and shutdown handling.

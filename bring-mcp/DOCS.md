@@ -2,18 +2,25 @@
 
 ## Configuration
 
-Create a tunnel in the [OpenAI Platform](https://platform.openai.com/settings/organization/tunnels) and associate the intended workspace. In the app configuration, enter these options.
+Enter your Bring! account email (`bring_email`) and password (`bring_password`). Choose at least one connection, save and restart. Existing installations keep tunnel-only mode.
 
-| Option | Value |
-| --- | --- |
-| `bring_email` | Bring! account email |
-| `bring_password` | Bring! account password |
-| `openai_tunnel_id` | Tunnel ID from the Platform |
-| `openai_api_key` | Runtime API key authorized for the tunnel |
+| Mode | `assist_enabled` | `tunnel_enabled` | OpenAI tunnel credentials |
+| --- | --- | --- | --- |
+| Assist only | true | false | Optional, can be removed |
+| Tunnel only (default) | false | true | Required |
+| Both | true | true | Required |
 
-Save and start the app. Select the tunnel in your MCP client and check that the Bring! tools appear. Ask for the names of your lists to verify Bring authentication, which happens on first use. Avoid write tests on shared lists.
+### Assist
 
-When moving an existing tunnel, stop the old client before starting this app with its ID. To roll back, stop the app before restarting the old client.
+1. Enable Assist and start the app. Copy its internal hostname from the app information page.
+2. In **Settings → Devices & services → Add integration**, select [Model Context Protocol Client](https://www.home-assistant.io/integrations/mcp/). Enter `http://<app-hostname>:8080/mcp` with that hostname.
+3. In the settings of your AI conversation agent, select Bring MCP under **AI tools** and save. Use that agent for Assist. Ask it to list your shopping lists.
+
+The endpoint has no separate login. It accepts requests from the container’s IPv4 default gateway (the host on Home Assistant OS). Other host-network processes can also access it. Only enable it on a trusted host. Do not publish or proxy this port. Tools can modify shared lists.
+
+### OpenAI Secure Tunnel
+
+Create a tunnel in the [OpenAI Platform](https://platform.openai.com/settings/organization/tunnels) and associate the intended workspace. Enter its ID (`openai_tunnel_id`) and runtime key (`openai_api_key`) with permission to read and use that tunnel. Stop any previous client using this ID before starting the app. Select the tunnel in your MCP client and ask for the names of your lists.
 
 ## Development
 
@@ -31,4 +38,4 @@ The npm build checks the shell entrypoint and installed binary. Docker builds th
 
 For tunnel updates, run `bash scripts/tunnel-update.sh` from the repository root with GitHub CLI authenticated. Review the release notes and proposed diff. On a clean branch, add `--apply` to update the Dockerfile and checksum file. Inspect the changes before committing. Verify both CI builds, startup, reconnection and read-only discovery before starting the release workflow.
 
-The app uses the [official Home Assistant Alpine base](https://contributors.home-assistant.io/apps/guides/dockerfile/) and its S6 entrypoint. Leave Docker init disabled in config.yaml so that /init runs as PID 1. S6 runs the single foreground tunnel command. The Supervisor watchdog can restart the container if the command exits. The offline startup test uses a mock options file and stops the container after the MCP server starts.
+The app uses the [official Home Assistant Alpine base](https://contributors.home-assistant.io/apps/guides/dockerfile/) and its S6 entrypoint. Leave Docker init disabled in config.yaml so that /init runs as PID 1. S6 runs the tunnel directly in tunnel-only mode. With Assist enabled, Node serves stateless Streamable HTTP and optionally starts the tunnel with a private Unix socket relay. Both paths share one BringClient and its per-list write queue. If the tunnel process exits in combined mode, the app exits too. The Supervisor watchdog can restart the container if the command exits. The offline startup test uses a mock options file and stops the container after the MCP server starts.

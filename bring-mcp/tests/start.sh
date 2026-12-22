@@ -20,3 +20,27 @@ grep -q bring_email "$d/error"
 echo '{"bring_email":"test@example.org","bring_password":"a b&c","openai_api_key":"fake","openai_tunnel_id":"tunnel_0123456789abcdef0123456789abcdef"}' > "$OPTIONS_FILE"
 sh run.sh
 node tests/discovery.mjs
+
+# Intercept the Linux entrypoint on non-HA hosts.
+cat > "$d/node" <<'MOCK'
+#!/bin/sh
+set -eu
+test "$1" = assist.mjs
+if [ "$EXPECT" = both ]; then
+    test -f "$2/initialized"
+    test "$CONTROL_PLANE_API_KEY" = fake
+else
+    test "$#" = 1
+    test -z "${CONTROL_PLANE_API_KEY:-}"
+fi
+MOCK
+chmod +x "$d/node"
+options=$(cat "$OPTIONS_FILE")
+echo "$options" | jq '.assist_enabled=true | .tunnel_enabled=true' > "$OPTIONS_FILE"
+EXPECT=both sh run.sh
+echo "$options" | jq 'del(.openai_api_key,.openai_tunnel_id) | .assist_enabled=true | .tunnel_enabled=false' > "$OPTIONS_FILE"
+EXPECT=assist sh run.sh
+for flags in '{"assist_enabled":false,"tunnel_enabled":false}' '{"assist_enabled":true}' '{"assist_enabled":"false"}'; do
+    echo "$options" | jq --argjson flags "$flags" 'del(.openai_api_key) + $flags' > "$OPTIONS_FILE"
+    if sh run.sh 2>"$d/error"; then exit 1; fi
+done

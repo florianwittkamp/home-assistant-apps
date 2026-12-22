@@ -19,6 +19,6 @@ RUN apk add --no-cache 'nodejs~24' \
     && node --version
 
 ENV PATH="/opt/tunnel:/app/node_modules/.bin:${PATH}"
-COPY run.sh .
+COPY run.sh *.mjs ./
 # Preserve the Home Assistant base image's /init entrypoint.
 CMD ["/bin/sh", "/app/run.sh"]

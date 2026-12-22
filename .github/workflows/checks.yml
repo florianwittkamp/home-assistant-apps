@@ -36,7 +36,8 @@ jobs:
               test -x node_modules/.bin/bring-mcp
               node -e "require(\"assert\").ok(process.release.lts && process.versions.node.startsWith(\"24.\"))"
               sh -n run.sh
-              sh tests/start.sh'
+              sh tests/start.sh
+              node --test tests/assist.mjs'
           docker image inspect bring-ci --format 'Runtime bytes: {{.Size}}'
       - name: Verify the S6 entrypoint and local STDIO startup
         run: bash tests/container.sh

@@ -1,14 +1,19 @@
 name: Bring MCP
 version: "0.1.2"
 slug: bring_mcp
-description: Connect Bring! shopping lists to OpenAI through a private MCP tunnel
+description: Connect Bring! shopping lists to Assist, OpenAI Secure Tunnel or both
 arch: [aarch64, amd64]
 startup: services
 boot: manual
 init: false
+options:
+  assist_enabled: false
+  tunnel_enabled: true
 schema:
+  assist_enabled: bool
+  tunnel_enabled: bool
   bring_email: email
   bring_password: password
-  openai_tunnel_id: str
-  openai_api_key: password
+  openai_tunnel_id: str?
+  openai_api_key: password?
 image: ghcr.io/florianwittkamp/ha-bring-mcp

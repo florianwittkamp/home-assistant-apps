@@ -1,4 +1,5 @@
 *
 !package*.json
 !run.sh
+!*.mjs
 !tunnel.sha256

@@ -7,15 +7,16 @@ Install apps for Home Assistant OS from this repository and manage updates in th
 
 | App | What it does | Updates |
 | --- | --- | --- |
-| [Bring MCP](bring-mcp/README.md) | Connects Bring! shopping lists to ChatGPT and Codex through the OpenAI Secure MCP Tunnel. | [Changelog](bring-mcp/CHANGELOG.md) · [Releases](https://github.com/florianwittkamp/home-assistant-apps/releases) |
+| [Bring MCP](bring-mcp/README.md) | Connects Bring! shopping lists to Assist, ChatGPT or Codex. | [Changelog](bring-mcp/CHANGELOG.md) · [Releases](https://github.com/florianwittkamp/home-assistant-apps/releases) |
 
 ## Bring MCP
 
 The app runs the [Bring MCP npm package](https://www.npmjs.com/package/bring-mcp) on Node.js LTS. You can view lists, add or check off items, and manage item details and images. See the [tool catalog](https://github.com/florianwittkamp/bring-mcp#readme) for individual operations.
 
-    ChatGPT or Codex → OpenAI Secure MCP Tunnel → tunnel-client → STDIO → Bring MCP → Bring! API
+    Assist → Home Assistant MCP Client → internal HTTP → Bring MCP → Bring! API
+    ChatGPT or Codex → OpenAI Secure MCP Tunnel → STDIO → Bring MCP → Bring! API
 
-The tunnel client initiates the connection from the app. No inbound port or public hostname is required. The app does not expose a local HTTP endpoint for Home Assistant Assist.
+Enable either connection or both. Neither requires publishing a port to the LAN.
 
 ## Install on Home Assistant OS
 
@@ -25,7 +26,7 @@ Use the button below to open Home Assistant with the repository URL filled in.
 
 1. Use the button above and confirm **Add**. Alternatively, open **Settings → Apps → Install app → ⋮ → Repositories** and add the repository URL below.
 2. Find **Bring MCP** under **Florian Wittkamp Home Assistant Apps** and choose **Install**. Home Assistant downloads the matching image from GHCR for your architecture.
-3. Follow the [configuration guide](bring-mcp/DOCS.md) to connect your Bring! account and OpenAI tunnel. Startup is manual by default.
+3. Follow the [configuration guide](bring-mcp/DOCS.md) to connect your Bring! account and choose your connections. Startup is manual by default.
 
 ```text
 https://github.com/florianwittkamp/home-assistant-apps

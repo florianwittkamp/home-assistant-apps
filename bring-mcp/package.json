@@ -1,6 +1,12 @@
 {
   "name": "ha-bring-mcp",
   "private": true,
-  "scripts": { "test": "sh tests/start.sh", "build": "sh -n run.sh && test -x node_modules/.bin/bring-mcp" },
-  "dependencies": { "bring-mcp": "1.2.0" }
+  "scripts": {
+    "test": "sh tests/start.sh && node --test tests/assist.mjs",
+    "build": "node --check assist.mjs && node --check relay.mjs && sh -n run.sh && test -x node_modules/.bin/bring-mcp"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "bring-mcp": "1.2.0"
+  }
 }
