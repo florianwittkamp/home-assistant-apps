@@ -1,3 +1,9 @@
+## 0.2.2
+
+- With Assist enabled, confirm Bring MCP under Settings → Devices & services → Discovered instead of entering the server URL manually.
+- Keep existing MCP Client entries that use the same URL. New users still choose Bring! Shopping Lists in their conversation agent’s AI tools.
+- Turning Assist off and restarting withdraws the discovery message. Tunnel-only installations do not announce a server.
+
 ## 0.2.1
 
 - Fix a startup loop when Assist and the OpenAI Secure MCP Tunnel are both enabled. Assist now listens on the app’s bridge address, leaving the loopback address free for the tunnel.

@@ -6,6 +6,7 @@ arch: [aarch64, amd64]
 startup: services
 boot: manual
 init: false
+discovery: [mcp]
 options:
   assist_enabled: false
   tunnel_enabled: true

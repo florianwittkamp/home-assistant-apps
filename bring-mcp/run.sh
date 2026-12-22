@@ -18,6 +18,12 @@ flag() {
 }
 assist=$(flag assist_enabled false)
 tunnel=$(flag tunnel_enabled true)
+if [ "$assist" = false ]; then
+    if [ -f /data/mcp-discovery-id ]; then
+        node discovery.mjs remove
+    fi
+    unset SUPERVISOR_TOKEN HASSIO_TOKEN SUPERVISOR_SOCKET
+fi
 if [ "$tunnel" = false ]; then
     if [ "$assist" = false ]; then
         echo "Enable Assist or the OpenAI tunnel." >&2
@@ -34,7 +40,7 @@ command="env -u CONTROL_PLANE_API_KEY bring-mcp"
 if [ "$assist" = true ]; then
     command="env -u CONTROL_PLANE_API_KEY node /app/relay.mjs"
 fi
-tunnel-client init --profile-dir "$profile_dir" --profile bring --sample sample_mcp_stdio_local \
+env -u SUPERVISOR_TOKEN -u HASSIO_TOKEN -u SUPERVISOR_SOCKET tunnel-client init --profile-dir "$profile_dir" --profile bring --sample sample_mcp_stdio_local \
     --tunnel-id "$id" --mcp-command "$command"
 export BRING_EMAIL BRING_PASSWORD CONTROL_PLANE_API_KEY
 if [ "$assist" = true ]; then

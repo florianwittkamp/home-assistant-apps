@@ -19,7 +19,7 @@ Run the [Bring MCP server](https://github.com/florianwittkamp/bring-mcp) on Home
 2. [Choose your connections](DOCS.md#configuration) in English or German and start the app manually.
 3. After connecting your assistant, ask “What are my shopping lists called?” This checks authentication without changing any items.
 
-Assist uses an internal HTTP endpoint. The optional tunnel connects outbound. This app does not add shopping list entities to Home Assistant.
+With Assist enabled, confirm the detected MCP server under **Settings → Devices & services**. Assist uses an internal HTTP endpoint. The optional tunnel connects outbound. This app does not add shopping list entities to Home Assistant.
 
 ## Running the app
 

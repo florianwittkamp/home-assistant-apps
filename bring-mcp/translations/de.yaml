@@ -1,7 +1,7 @@
 configuration:
   assist_enabled:
     name: Home Assistant Assist aktivieren
-    description: MCP intern für Home Assistant bereitstellen. Die Werkzeuge können Listen ändern.
+    description: MCP intern bereitstellen und unter Geräte & Dienste automatisch erkennen lassen. Die Werkzeuge können Listen ändern.
   tunnel_enabled:
     name: OpenAI Secure Tunnel aktivieren
     description: Für ChatGPT oder Codex einschalten. Erfordert Tunnel-ID und API-Schlüssel.

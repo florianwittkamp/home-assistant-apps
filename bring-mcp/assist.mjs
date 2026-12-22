@@ -1,3 +1,4 @@
+import { announce } from './discovery.mjs';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { readFileSync } from 'node:fs';
@@ -78,6 +79,7 @@ if (import.meta.main) {
   http.listen(8080, address);
   await once(http, 'listening');
   console.error('Assist MCP listening internally on port 8080');
+  void announce();
   const profile = process.argv[2];
   if (profile) {
     const path = profile + '/bring.sock';

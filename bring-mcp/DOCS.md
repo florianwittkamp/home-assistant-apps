@@ -12,9 +12,11 @@ Enter your Bring! account email (`bring_email`) and password (`bring_password`).
 
 ### Assist
 
-1. Enable Assist and start the app. Copy its internal hostname from the app information page.
-2. In **Settings → Devices & services → Add integration**, select [Model Context Protocol Client](https://www.home-assistant.io/integrations/mcp/). Enter `http://<app-hostname>:8080/mcp` with that hostname.
+1. Enable Assist and start the app.
+2. Under **Settings → Devices & services → Discovered**, confirm the [Model Context Protocol Client](https://www.home-assistant.io/integrations/mcp/) suggestion. If the same URL is already configured, keep the existing entry.
 3. In the settings of your AI conversation agent, select **Bring! Shopping Lists** under **AI tools** and save. Use that agent for Assist. Ask it to list your shopping lists.
+
+If no suggestion appears and the app is not already configured, select **Add integration → Model Context Protocol Client**. Enter `http://<app-hostname>:8080/mcp` using the hostname on the app information page. Turning Assist off and restarting withdraws the announcement. Manage existing client entries separately in Home Assistant.
 
 The endpoint has no separate login. It accepts requests from the container’s IPv4 default gateway (the host on Home Assistant OS). Other host-network processes can also access it. Only enable it on a trusted host. Do not publish or proxy this port. Tools can modify shared lists.
 
