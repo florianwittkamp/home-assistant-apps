@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { request } from 'node:http';
 import { hostname } from 'node:os';
 import { readFile, rename, rm, writeFile } from 'node:fs/promises';
@@ -6,12 +7,13 @@ import { setTimeout as delay } from 'node:timers/promises';
 // Use Supervisor's app socket when available, otherwise its authenticated
 // HTTP endpoint. Never forward the token to redirects or log response bodies.
 export function supervisor(method, path, body, env = process.env) {
-  const socketPath = env.SUPERVISOR_SOCKET;
+  const mounted = '/run/supervisor/api/supervisor.sock';
+  const socketPath = env.SUPERVISOR_SOCKET || (existsSync(mounted) ? mounted : undefined);
   const token = env.SUPERVISOR_TOKEN;
   if (!socketPath && !token) throw new Error('Supervisor unavailable');
   return new Promise((resolve, reject) => {
     const req = request({
-      host: 'supervisor', socketPath, path, method, signal: AbortSignal.timeout(3000),
+      host: socketPath ? 'localhost' : 'supervisor', socketPath, path, method, signal: AbortSignal.timeout(3000),
       headers: {
         'Content-Type': 'application/json',
         ...(!socketPath && { Authorization: 'Bearer ' + token }),
@@ -26,7 +28,7 @@ export function supervisor(method, path, body, env = process.env) {
         try {
           const result = raw ? JSON.parse(raw) : {};
           if (res.statusCode < 200 || res.statusCode >= 300 || result.result === 'error') {
-            throw new Error('Supervisor request failed');
+            throw new Error('Supervisor request failed', { cause: res.statusCode });
           }
           resolve(result.data ?? result);
         } catch (error) {
@@ -66,15 +68,17 @@ export async function syncDiscovery(enabled, call = supervisor, file = '/data/mc
 }
 
 export async function announce() {
-  if (!process.env.SUPERVISOR_SOCKET && !process.env.SUPERVISOR_TOKEN) return;
   for (const wait of [0, 2000, 10000, 60000]) {
     if (wait) await delay(wait);
     try {
       await syncDiscovery(true);
       console.error('Assist MCP discovery registered');
       return;
-    } catch {
-      console.error('Assist MCP discovery unavailable; manual setup remains available');
+    } catch (error) {
+      // Only report a status or error code, never Supervisor data or credentials.
+      const reason = Number.isInteger(error.cause) ? 'HTTP ' + error.cause :
+        error.code || (error.message === 'Supervisor unavailable' ? 'missing endpoint' : 'invalid response');
+      console.error('Assist MCP discovery unavailable (' + reason + '); manual setup remains available');
     }
   }
 }

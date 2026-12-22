@@ -1,3 +1,8 @@
+## 0.2.3
+
+- Fix missing MCP discovery after container startup. Assist now receives the Supervisor connection settings through the Home Assistant base image and can also use its mounted API socket.
+- Keep existing Assist and tunnel settings. If Bring MCP is not configured yet, look under Settings → Devices & services → Discovered.
+
 ## 0.2.2
 
 - With Assist enabled, confirm Bring MCP under Settings → Devices & services → Discovered instead of entering the server URL manually.
