@@ -3,11 +3,17 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
-import { endpoint, gateway, tunnelSocket } from '../assist.mjs';
+import { endpoint, bridge, tunnelSocket } from '../assist.mjs';
 
-test('only the bridge gateway is trusted', () => {
-  assert.equal(gateway('eth0\t00000000\t01201EAC\t0003'), '172.30.32.1');
-  assert.throws(() => gateway(''));
+test('bind only the default bridge and leave loopback to the tunnel', () => {
+  const routes = 'eth0\t00000000\t01201EAC\t0003';
+  const loopback = { family: 'IPv4', internal: true, address: '127.0.0.1' };
+  const link = { family: 'IPv4', internal: false, address: '172.30.33.4' };
+  assert.deepEqual(bridge(routes, { lo: [loopback], eth0: [link] }),
+    { host: '172.30.32.1', address: link.address });
+  assert.throws(() => bridge('', {}));
+  assert.throws(() => bridge(routes, { lo: [loopback] }));
+  assert.throws(() => bridge(routes, { eth0: [loopback] }));
 });
 
 test('requests from other containers are refused', async t => {

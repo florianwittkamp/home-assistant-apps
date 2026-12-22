@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { networkInterfaces } from 'node:os';
 import { createServer as createSocketServer } from 'node:net';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/server';
 import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
@@ -9,13 +10,17 @@ import { BringClient } from 'bring-mcp/build/src/bringClient.js';
 import { createBringServer } from 'bring-mcp/build/src/server.js';
 
 // On HA OS, Core uses host networking. Only accept the Docker bridge host.
-export function gateway(routes) {
+export function bridge(routes, interfaces = networkInterfaces()) {
   const row = routes.split('\n').map(line => line.split(/\s+/))
     .find(fields => fields[1] === '00000000');
   if (!row || !/^[0-9a-f]{8}$/i.test(row[2]) || row[2] === '00000000') {
     throw new Error('Cannot determine Home Assistant host address');
   }
-  return [...Buffer.from(row[2], 'hex')].reverse().join('.');
+  const host = [...Buffer.from(row[2], 'hex')].reverse().join('.');
+  // tunnel-client owns 127.0.0.1:8080. Never fall back to a wildcard bind.
+  const link = interfaces[row[0]]?.find(entry => entry.family === 'IPv4' && !entry.internal);
+  if (!link) throw new Error('Cannot determine app bridge address');
+  return { host, address: link.address };
 }
 
 export function endpoint(client, host) {
@@ -68,8 +73,9 @@ export function tunnelSocket(client) {
 
 if (import.meta.main) {
   const client = new BringClient(process.env.BRING_EMAIL, process.env.BRING_PASSWORD);
-  const http = endpoint(client, gateway(readFileSync('/proc/net/route', 'utf8')));
-  http.listen(8080, '0.0.0.0');
+  const { host, address } = bridge(readFileSync('/proc/net/route', 'utf8'));
+  const http = endpoint(client, host);
+  http.listen(8080, address);
   await once(http, 'listening');
   console.error('Assist MCP listening internally on port 8080');
   const profile = process.argv[2];

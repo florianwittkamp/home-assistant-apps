@@ -1,3 +1,8 @@
+## 0.2.1
+
+- Fix a startup loop when Assist and the OpenAI Secure MCP Tunnel are both enabled. Assist now listens on the app’s bridge address, leaving the loopback address free for the tunnel.
+- Keep your existing MCP URL, port and credentials. If you disabled a connection as a workaround, re-enable it after updating.
+
 ## 0.2.0
 
 - Connect Bring to Home Assistant Assist through the MCP Client integration, with or without the OpenAI Secure Tunnel.

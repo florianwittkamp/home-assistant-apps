@@ -43,6 +43,8 @@ jobs:
         run: bash tests/container.sh
       - name: Discover Assist tools from the Linux bridge host without OpenAI credentials
         run: bash tests/assist-container.sh
+      - name: Verify the real tunnel and Assist listen concurrently on port 8080
+        run: bash tests/assist-container.sh both
       - name: Generate a disposable tunnel profile offline
         run: |
           docker run --rm --network none --entrypoint tunnel-client bring-ci init \

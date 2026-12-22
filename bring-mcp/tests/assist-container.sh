@@ -10,10 +10,22 @@ cleanup() {
 }
 trap cleanup EXIT
 echo '{"bring_email":"test@example.org","bring_password":"fake","assist_enabled":true,"tunnel_enabled":false}' > "$options"
-container=$(docker run -d --network bridge -v "$options:/data/options.json:ro" bring-ci)
+if [[ ${1:-} == both ]]; then
+  echo '{"bring_email":"test@example.org","bring_password":"fake","assist_enabled":true,"tunnel_enabled":true,"openai_api_key":"fake","openai_tunnel_id":"tunnel_0123456789abcdef0123456789abcdef"}' > "$options"
+fi
+# Block external name resolution while testing the real tunnel binary.
+container=$(docker run -d --network bridge --dns 127.0.0.1 -v "$options:/data/options.json:ro" bring-ci)
 ip=$(docker inspect -f '{{.NetworkSettings.Networks.bridge.IPAddress}}' "$container")
 test -n "$ip"
 for attempt in {1..20}; do
+  if [[ ${1:-} == both ]]; then
+    # Require the tunnel's IPv4 loopback listener before testing Assist.
+    if ! docker exec "$container" awk '$2 == "0100007F:1F90" && $4 == "0A" {ok=1} END {exit !ok}' /proc/net/tcp; then
+      test "$(docker inspect -f '{{.State.Running}}' "$container")" = true || break
+      sleep 1
+      continue
+    fi
+  fi
   if curl --noproxy '*' -fs --max-time 3 "http://$ip:8080/mcp" \
       -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
       -H 'MCP-Protocol-Version: 2025-11-25' \
